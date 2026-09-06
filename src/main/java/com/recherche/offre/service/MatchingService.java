@@ -21,7 +21,7 @@ public class MatchingService {
     public RapportCorrespondanceDto calculerRapportCorrespondanceParIdOffreEtIdUtilisateur(final Long profilId, final String offreId) {
         var profil = profilService.getInformationsProfil(profilId);
         var offre = offreService.fetchOfferDetails(offreId);
-        return getRapportCorrespondanceDto(offre, profil).setAnalyseSemantiqueDto(aiService.demanderUneAnalyse(offre, profil));
+        return getRapportCorrespondanceDto(offre, profil).setAnalyseIntelligente(aiService.demanderUneAnalyse(offre, profil));
     }
 
     public RapportCorrespondanceDto calculerRapportCorrespondancePourUneOffreDonneeEtIdUtilisateur(final Long profilId, final RechercheOffreDto offre) {

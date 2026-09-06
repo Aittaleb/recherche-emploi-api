@@ -11,5 +11,5 @@ public class RapportCorrespondanceDto {
     private Integer score;
     private List<SkillDto> competencesTrouvees;
     private List<SkillDto> competencesManquantes;
-    private AnalyseSemantiqueDto analyseSemantiqueDto;
+    private AnalyseSemantiqueDto analyseIntelligente;
 }
