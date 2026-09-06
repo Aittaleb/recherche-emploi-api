@@ -16,11 +16,12 @@ import java.util.List;
 public class MatchingService {
     private final ProfilService profilService;
     private final OffreService offreService;
+    private final AnalyseSemantiqueService aiService;
 
     public RapportCorrespondanceDto calculerRapportCorrespondanceParIdOffreEtIdUtilisateur(final Long profilId, final String offreId) {
         var profil = profilService.getInformationsProfil(profilId);
         var offre = offreService.fetchOfferDetails(offreId);
-        return getRapportCorrespondanceDto(offre, profil);
+        return getRapportCorrespondanceDto(offre, profil).setAnalyseSemantiqueDto(aiService.demanderUneAnalyse(offre, profil));
     }
 
     public RapportCorrespondanceDto calculerRapportCorrespondancePourUneOffreDonneeEtIdUtilisateur(final Long profilId, final RechercheOffreDto offre) {

@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.experimental.Accessors;
+import org.springframework.util.CollectionUtils;
 
 import java.util.List;
 
@@ -45,5 +46,17 @@ public class ProfilDto {
     private Integer anneeExperience;
 
     private List<SkillDto> competences;
+
+    @Override
+    public String toString() {
+        StringBuilder competencesStr = new StringBuilder();
+        if (!CollectionUtils.isEmpty(competences)) {
+            for (SkillDto skill : competences) {
+                competencesStr.append(skill.getLibelle()).append(", ");
+            }
+        }
+
+        return "Profil : " + prenom + " " + nom + ", Email : " + email + ", Localisation : " + localisation + ", Code postal : " + codePostal + ", Annee d'experience : " + anneeExperience + ", Competences : " + competencesStr;
+    }
 
 }
